@@ -20,6 +20,16 @@ Portfolio-Seite von Robin Langer, Fotograf in Leipzig. Eine einzige Seite aus re
 | `fonts/` | Schriften „Syne“, „Manrope“ und „Cardo“ (Cardo nur für die Stile Blumen und Schnörkel im Instagram-Dialog), selbst gehostet (variable WOFF-Dateien, nur lateinische Zeichen) samt Lizenztexten (SIL Open Font License). Hauptseite, Kundengalerie und Admin laden sie von hier, nicht von Google Fonts |
 | `404.html` | Eigene „Seite nicht gefunden“-Seite (GitHub Pages liefert sie automatisch) |
 | `favicon.ico`, `favicon.svg`, `icon-192.png`, `apple-touch-icon.png` | Symbol für Browser-Tab, Google-Suchergebnis und iPhone-Homescreen (gold mit dunklem „R / L“ in Syne). Muss als echte Datei eingebunden sein, Google liest keine Icons, die direkt im HTML stehen (`data:`). Neu erzeugen: aus `fonts/Syne-VF.woff`, Weight 800 |
+| `manifest.webmanifest`, `sw.js`, `offline.html`, `icon-512.png`, `icon-maskable-*.png` | App-Version (PWA), siehe Abschnitt „App-Version“ |
+
+## App-Version (PWA)
+
+Die Seite lässt sich als App auf dem Handy installieren (eigenes Symbol, Vollbild, ohne Browserleiste). Es ist keine Store-App: Die App lädt immer die aktuelle Seite von GitHub Pages. Wer etwas an der Seite ändert und pusht, sieht es auch in der installierten App beim nächsten Öffnen, Neuinstallieren ist nie nötig.
+
+- **Installieren:** Android/Chrome: Menü > „App installieren“ (erscheint nur, wenn der Browser es anbietet) oder Browser-Menü > „App installieren“. iPhone/iPad: Menü > „App installieren“ zeigt die Anleitung (Safari > Teilen > „Zum Home-Bildschirm“). In der installierten App ist der Menüpunkt ausgeblendet.
+- **`manifest.webmanifest`:** Name, Farben, Symbole, Kurzbefehle (Anfrage, Kundengalerie).
+- **`sw.js` (Service Worker):** Online kommt alles frisch aus dem Netz, Seiten werden beim Server nachgefragt. Nur ohne Netz wird die zuletzt gesehene Version gezeigt, sonst `offline.html`. `/galerie/` und fremde Adressen (Google-Skript, Cloudflare) laufen am Service Worker vorbei und werden nie gespeichert. `VERSION` nur erhöhen, wenn sich `sw.js` selbst ändert.
+- **Symbole:** `icon-512.png` (wie `icon-192.png`), `icon-maskable-192.png` und `-512.png` (Schriftzug kleiner, damit Android ihn rund oder als Tropfen zuschneiden kann). Erzeugt aus `favicon.svg` mit `rsvg-convert`.
 
 ## Instagram-Post aus der Kundengalerie
 
