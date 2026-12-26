@@ -73,6 +73,8 @@ Das Werkzeug macht aus jedem Foto die große Fassung und die Vorschau, trägt es
 
 Kategorien sind `geburtstag`, `club` und `c1792272530021` (Portraits). Pro Kategorie zeigt die Seite zuerst fünf Fotos, die übrigen öffnen sich über „Alle … Bilder ansehen“. Neue Fotos stehen am Ende ihrer Kategorie, mit `--first` am Anfang. Der Alt-Text (die Beschreibung in Anführungszeichen) ist wichtig für Google und Screenreader: ein Satz, der sagt, was zu sehen ist.
 
+Die Startbilder oben auf der Seite stehen in `pdata` unter `hero` (Liste der Dateien, in dieser Reihenfolge). Umsortieren im Portfolio ändert sie nicht. Ohne `hero` nimmt die Seite die ersten acht Querformate der Fotoliste.
+
 ## Texte ändern
 
 - Sprüche, Beschriftungen, Fehlermeldungen: im Skript `i18n-js` in `index.html`, Wörterbuch `UI`. Pro Eintrag Deutsch und Englisch.
